@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FORASTERO’S | MAISON D’ESSENCES — Catálogo Olfativo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #060608;
+      --bg-card: rgba(14, 14, 20, 0.88);
+      --bg-card-hover: rgba(22, 22, 32, 0.97);
+      --ivory: #F6F3EC;
+      --ivory-muted: #B8B2A6;
+      --ivory-dim: #7A756C;
+      --magenta: #FF1E8A;
+      --turquoise: #00F0D1;
+      --border-subtle: rgba(246, 243, 236, 0.12);
+      --border-neon: rgba(246, 243, 236, 0.28);
+      --font-display: 'Cinzel', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    /* Atmósfera de humo suave y neón en esquinas */
+    .ambient-smoke {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .smoke-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(125px);
+      opacity: 0.52;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+
+    .smoke-magenta-tl {
+      width: 520px;
+      height: 520px;
+      top: -180px;
+      left: -160px;
+      background: radial-gradient(circle, var(--magenta) 0%, transparent 70%);
+    }
+
+    .smoke-turquoise-tr {
+      width: 480px;
+      height: 480px;
+      top: -140px;
+      right: -150px;
+      background: radial-gradient(circle, var(--turquoise) 0%, transparent 70%);
+      animation-delay: -5s;
+    }
+
+    .smoke-turquoise-bl {
+      width: 540px;
+      height: 540px;
+      bottom: -210px;
+      left: -170px;
+      background: radial-gradient(circle, rgba(0, 240, 209, 0.45) 0%, transparent 72%);
+      animation-delay: -9s;
+    }
+
+    .smoke-magenta-br {
+      width: 560px;
+      height: 560px;
+      bottom: -200px;
+      right: -160px;
+      background: radial-gradient(circle, rgba(255, 30, 138, 0.5) 0%, transparent 72%);
+      animation-delay: -13s;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(32px, 24px) scale(1.07); }
+    }
+
+    /* Fondo temático de siluetas minimalistas de frascos y botellas de perfume */
+    .perfume-backdrop-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .flacon-silhouette {
+      position: absolute;
+      opacity: 0.11;
+      filter: drop-shadow(0 0 22px rgba(255, 30, 138, 0.2)) drop-shadow(0 0 26px rgba(0, 240, 209, 0.16));
+    }
+
+    .flacon-top-right {
+      width: min(340px, 45vw);
+      height: auto;
+      top: 30px;
+      right: -24px;
+      transform: rotate(-7deg);
+    }
+
+    .flacon-mid-left {
+      width: min(320px, 43vw);
+      height: auto;
+      top: 42%;
+      left: -38px;
+      opacity: 0.095;
+      transform: rotate(8deg);
+    }
+
+    .flacon-bottom-right {
+      width: min(330px, 44vw);
+      height: auto;
+      bottom: 24px;
+      right: -20px;
+      opacity: 0.09;
+      transform: rotate(-5deg);
+    }
+
+    /* Textura editorial sutil */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Encabezado Editorial */
+    header {
+      padding: 48px 0 34px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-subtle);
+      position: relative;
+    }
+
+    .est-badge {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--ivory-muted);
+      margin-bottom: 18px;
+      padding: 6px 16px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Logo SVG vectorial oficial FORASTERO'S | MAISON D'ESSENCES */
+    .official-logo-lockup {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 4px auto 14px;
+      padding: 6px 10px;
+    }
+
+    .official-logo-svg {
+      width: min(640px, 94vw);
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 0 22px rgba(255, 30, 138, 0.22)) drop-shadow(0 0 28px rgba(0, 240, 209, 0.16));
+    }
+
+    .brand-handle {
+      font-size: 0.78rem;
+      letter-spacing: 0.25em;
+      color: var(--turquoise);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .whatsapp-header-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      padding: 9px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 240, 209, 0.45);
+      background: rgba(0, 240, 209, 0.08);
+      color: var(--ivory);
+      text-decoration: none;
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      transition: all 0.25s ease;
+      box-shadow: 0 0 18px rgba(0, 240, 209, 0.14);
+    }
+
+    .whatsapp-header-link:hover {
+      background: var(--turquoise);
+      color: var(--bg-obsidian);
+      font-weight: 600;
+      box-shadow: 0 0 26px rgba(0, 240, 209, 0.42);
+    }
+
+    .editorial-disclaimer {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 13px 22px;
+      background: linear-gradient(90deg, rgba(255, 30, 138, 0.08), rgba(246, 243, 236, 0.03), rgba(0, 240, 209, 0.08));
+      border-top: 1px solid rgba(255, 30, 138, 0.32);
+      border-bottom: 1px solid rgba(0, 240, 209, 0.32);
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      color: var(--ivory);
+      letter-spacing: 0.04em;
+    }
+
+    .editorial-disclaimer span.shipping {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--turquoise);
+      margin-top: 5px;
+    }
+
+    /* Barra de controles */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: center;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 290px;
+      max-width: 460px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: rgba(16, 16, 22, 0.92);
+      border: 1px solid var(--border-subtle);
+      color: var(--ivory);
+      padding: 13px 18px 13px 42px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      letter-spacing: 0.03em;
+      border-radius: 6px;
+      outline: none;
+      transition: all 0.25s ease;
+    }
+
+    .search-box input::placeholder {
+      color: var(--ivory-dim);
+    }
+
+    .search-box input:focus {
+      border-color: var(--turquoise);
+      box-shadow: 0 0 18px rgba(0, 240, 209, 0.16);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ivory-muted);
+      font-size: 1rem;
+      pointer-events: none;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      background: rgba(16, 16, 22, 0.7);
+      border: 1px solid var(--border-subtle);
+      color: var(--ivory-muted);
+      padding: 10px 16px;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: all 0.22s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--ivory);
+      color: var(--ivory);
+    }
+
+    .filter-btn.active {
+      background: var(--ivory);
+      color: var(--bg-obsidian);
+      border-color: var(--ivory);
+      box-shadow: 0 0 20px rgba(246, 243, 236, 0.22);
+      font-weight: 600;
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-luxury {
+      background: rgba(20, 20, 28, 0.92);
+      border: 1px solid var(--turquoise);
+      color: var(--ivory);
+      padding: 11px 18px;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: all 0.28s ease;
+      box-shadow: 0 0 14px rgba(0, 240, 209, 0.14);
+    }
+
+    .btn-luxury:hover {
+      background: var(--turquoise);
+      color: var(--bg-obsidian);
+      font-weight: 600;
+      box-shadow: 0 0 24px rgba(0, 240, 209, 0.42);
+    }
+
+    /* Barra de estado y conteo */
+    .catalog-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0 8px;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ivory-muted);
+    }
+
+    .catalog-meta strong {
+      color: var(--ivory);
+    }
+
+    /* Grid de Lookbook */
+    .lookbook-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+      padding: 20px 0 70px;
+    }
+
+    .fragrance-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 26px 24px 22px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+    }
+
+    .fragrance-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--magenta), transparent 50%, var(--turquoise));
+      opacity: 0.55;
+      transition: opacity 0.3s ease;
+    }
+
+    .fragrance-card:hover {
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+      border-color: var(--border-neon);
+      box-shadow: -8px 10px 32px rgba(255, 30, 138, 0.12), 8px 10px 32px rgba(0, 240, 209, 0.12);
+    }
+
+    .fragrance-card:hover::before {
+      opacity: 1;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .lookbook-number {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--ivory-dim);
+      line-height: 1;
+      letter-spacing: 0.06em;
+    }
+
+    .category-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+      color: var(--ivory-muted);
+    }
+
+    .category-tag.caballero {
+      border-color: rgba(0, 240, 209, 0.38);
+      color: var(--turquoise);
+    }
+
+    .category-tag.dama {
+      border-color: rgba(255, 30, 138, 0.42);
+      color: #FF6EB4;
+    }
+
+    .category-tag.unisex {
+      border-color: rgba(246, 243, 236, 0.4);
+      color: var(--ivory);
+    }
+
+    .house-name {
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ivory-muted);
+      margin-bottom: 4px;
+    }
+
+    .fragrance-title {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--ivory);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .contratipo-label {
+      font-size: 0.64rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ivory-dim);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .contratipo-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-subtle);
+    }
+
+    /* Pirámide Olfativa y Ocasión */
+    .pyramid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .note-tier {
+      padding-left: 12px;
+      border-left: 1px solid var(--border-subtle);
+      transition: border-color 0.25s ease;
+    }
+
+    .fragrance-card:hover .note-tier.salida {
+      border-left-color: var(--turquoise);
+    }
+
+    .fragrance-card:hover .note-tier.corazon {
+      border-left-color: var(--ivory);
+    }
+
+    .fragrance-card:hover .note-tier.fondo {
+      border-left-color: var(--magenta);
+    }
+
+    .note-tier.ocasion {
+      margin-top: 4px;
+      padding-top: 8px;
+      padding-bottom: 7px;
+      padding-right: 10px;
+      background: linear-gradient(90deg, rgba(0, 240, 209, 0.07), rgba(255, 30, 138, 0.05));
+      border-left: 2px solid rgba(0, 240, 209, 0.55);
+      border-radius: 0 5px 5px 0;
+    }
+
+    .fragrance-card:hover .note-tier.ocasion {
+      border-left-color: var(--turquoise);
+      background: linear-gradient(90deg, rgba(0, 240, 209, 0.11), rgba(255, 30, 138, 0.07));
+    }
+
+    .note-tier.ocasion .tier-label {
+      color: var(--turquoise);
+    }
+
+    .note-tier.ocasion .tier-notes {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.02em;
+      color: var(--ivory);
+      line-height: 1.45;
+    }
+
+    .tier-label {
+      display: block;
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ivory-muted);
+      margin-bottom: 2px;
+    }
+
+    .tier-notes {
+      font-family: var(--font-serif);
+      font-size: 1.06rem;
+      color: var(--ivory);
+      line-height: 1.38;
+    }
+
+    .certainty-note {
+      font-size: 0.72rem;
+      font-style: italic;
+      color: #F3B562;
+      background: rgba(243, 181, 98, 0.08);
+      border: 1px solid rgba(243, 181, 98, 0.25);
+      padding: 7px 10px;
+      border-radius: 5px;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      border: 1px dashed var(--border-subtle);
+      border-radius: 8px;
+      color: var(--ivory-muted);
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 36px 0 48px;
+      text-align: center;
+      color: var(--ivory-muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+    }
+
+    footer .footer-brand {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--ivory);
+      letter-spacing: 0.22em;
+      margin-bottom: 8px;
+    }
+
+    footer p {
+      margin-bottom: 6px;
+    }
+
+    .footer-whatsapp {
+      display: inline-block;
+      margin-top: 6px;
+      color: var(--turquoise);
+      text-decoration: none;
+      letter-spacing: 0.18em;
+    }
+
+    .footer-whatsapp:hover {
+      text-decoration: underline;
+    }
+
+    /* Estilos de Impresión / PDF */
+    @media print {
+      @page {
+        size: A4;
+        margin: 14mm;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+      }
+
+      .ambient-smoke,
+      .perfume-backdrop-layer,
+      .grain-overlay,
+      .controls-bar {
+        display: none !important;
+      }
+
+      header {
+        padding: 10px 0 18px;
+        border-bottom: 2px solid #111;
+      }
+
+      .official-logo-svg {
+        filter: none !important;
+        max-width: 420px;
+      }
+
+      .official-logo-svg .logo-fill {
+        fill: #111111 !important;
+      }
+
+      .official-logo-svg .logo-stroke {
+        stroke: #111111 !important;
+      }
+
+      .whatsapp-header-link,
+      .footer-whatsapp {
+        color: #111111 !important;
+        border-color: #888 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+      }
+
+      .editorial-disclaimer,
+      .fragrance-title,
+      .tier-notes,
+      .lookbook-number {
+        color: #111111 !important;
+        text-shadow: none !important;
+      }
+
+      .brand-handle,
+      .editorial-disclaimer span.shipping,
+      .house-name,
+      .tier-label,
+      .catalog-meta {
+        color: #444444 !important;
+      }
+
+      .editorial-disclaimer {
+        background: #F5F5F5 !important;
+        border: 1px solid #CCCCCC !important;
+      }
+
+      .lookbook-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        padding: 14px 0;
+      }
+
+      .fragrance-card {
+        background: #FFFFFF !important;
+        border: 1px solid #CCCCCC !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        padding: 14px;
+      }
+
+      .fragrance-card::before {
+        display: none !important;
+      }
+
+      .category-tag {
+        border: 1px solid #888 !important;
+        color: #222 !important;
+      }
+
+      .note-tier {
+        border-left: 2px solid #888 !important;
+      }
+
+      .note-tier.ocasion {
+        background: #F4F4F4 !important;
+        border-left: 2px solid #222 !important;
+      }
+
+      .note-tier.ocasion .tier-label,
+      .note-tier.ocasion .tier-notes {
+        color: #111111 !important;
+      }
+
+      .certainty-note {
+        background: #F8F8F8 !important;
+        color: #333 !important;
+        border-color: #BBB !important;
+      }
+
+      footer {
+        border-top: 1px solid #111;
+        color: #333 !important;
+      }
+
+      footer .footer-brand {
+        color: #111 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Humo y destellos neón magenta y turquesa en las esquinas -->
+  <div class="ambient-smoke" aria-hidden="true">
+    <div class="smoke-orb smoke-magenta-tl"></div>
+    <div class="smoke-orb smoke-turquoise-tr"></div>
+    <div class="smoke-orb smoke-turquoise-bl"></div>
+    <div class="smoke-orb smoke-magenta-br"></div>
+  </div>
+
+  <!-- Siluetas minimalistas de frascos y botellas de perfume en el fondo -->
+  <div class="perfume-backdrop-layer" aria-hidden="true">
+    <svg class="flacon-silhouette flacon-top-right" viewBox="0 0 340 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="flaconGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#F6F3EC" stop-opacity="0.85" />
+          <stop offset="50%" stop-color="#FF1E8A" stop-opacity="0.6" />
+          <stop offset="100%" stop-color="#00F0D1" stop-opacity="0.65" />
+        </linearGradient>
+      </defs>
+      <rect x="132" y="42" width="76" height="54" rx="4" stroke="url(#flaconGrad1)" stroke-width="1.8" />
+      <line x1="146" y1="42" x2="146" y2="96" stroke="url(#flaconGrad1)" stroke-width="1" stroke-opacity="0.5" />
+      <line x1="194" y1="42" x2="194" y2="96" stroke="url(#flaconGrad1)" stroke-width="1" stroke-opacity="0.5" />
+      <rect x="148" y="96" width="44" height="24" stroke="url(#flaconGrad1)" stroke-width="1.6" />
+      <line x1="142" y1="120" x2="198" y2="120" stroke="#00F0D1" stroke-width="1.8" />
+      <rect x="76" y="132" width="188" height="268" rx="10" stroke="url(#flaconGrad1)" stroke-width="2" />
+      <rect x="92" y="148" width="156" height="236" rx="6" stroke="#F6F3EC" stroke-opacity="0.35" stroke-width="1.1" />
+      <rect x="118" y="205" width="104" height="122" stroke="url(#flaconGrad1)" stroke-width="1.3" />
+      <line x1="136" y1="245" x2="204" y2="245" stroke="#FF1E8A" stroke-width="1.2" />
+      <line x1="146" y1="266" x2="194" y2="266" stroke="#F6F3EC" stroke-opacity="0.6" stroke-width="1" />
+      <line x1="152" y1="284" x2="188" y2="284" stroke="#00F0D1" stroke-width="1" />
+      <path d="M170 120V355C170 368 178 375 190 378" stroke="#F6F3EC" stroke-opacity="0.35" stroke-width="1.1" stroke-dasharray="4 4" />
+    </svg>
+
+    <svg class="flacon-silhouette flacon-mid-left" viewBox="0 0 360 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="flaconGrad2" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#00F0D1" stop-opacity="0.7" />
+          <stop offset="55%" stop-color="#F6F3EC" stop-opacity="0.75" />
+          <stop offset="100%" stop-color="#FF1E8A" stop-opacity="0.6" />
+        </linearGradient>
+      </defs>
+      <rect x="174" y="64" width="32" height="26" rx="3" stroke="url(#flaconGrad2)" stroke-width="1.7" />
+      <path d="M174 76H134C116 76 104 88 104 104V128" stroke="#FF1E8A" stroke-width="1.5" stroke-dasharray="3 3" />
+      <path d="M104 128C82 128 68 148 68 172C68 196 84 214 104 214C124 214 140 196 140 172C140 148 126 128 104 128Z" stroke="url(#flaconGrad2)" stroke-width="1.7" />
+      <rect x="166" y="90" width="48" height="24" stroke="url(#flaconGrad2)" stroke-width="1.6" />
+      <path d="M132 142C132 124 150 114 190 114C230 114 248 124 248 142L264 334C266 364 244 386 214 386H166C136 386 114 364 116 334L132 142Z" stroke="url(#flaconGrad2)" stroke-width="2" />
+      <circle cx="190" cy="248" r="46" stroke="url(#flaconGrad2)" stroke-width="1.4" />
+      <circle cx="190" cy="248" r="36" stroke="#00F0D1" stroke-opacity="0.5" stroke-width="1" />
+    </svg>
+
+    <svg class="flacon-silhouette flacon-bottom-right" viewBox="0 0 320 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="flaconGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#00F0D1" stop-opacity="0.65" />
+          <stop offset="50%" stop-color="#F6F3EC" stop-opacity="0.8" />
+          <stop offset="100%" stop-color="#FF1E8A" stop-opacity="0.65" />
+        </linearGradient>
+      </defs>
+      <rect x="124" y="46" width="72" height="58" rx="2" stroke="url(#flaconGrad3)" stroke-width="1.8" />
+      <rect x="138" y="104" width="44" height="18" stroke="url(#flaconGrad3)" stroke-width="1.5" />
+      <path d="M96 148C96 132 112 122 138 122H182C208 122 224 132 224 148V366C224 374 218 380 210 380H110C102 380 96 374 96 366V148Z" stroke="url(#flaconGrad3)" stroke-width="2" />
+      <line x1="96" y1="354" x2="224" y2="354" stroke="#F6F3EC" stroke-opacity="0.4" stroke-width="1.2" />
+      <rect x="118" y="184" width="84" height="132" stroke="url(#flaconGrad3)" stroke-width="1.3" />
+    </svg>
+  </div>
+
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <div class="container">
+    <header>
+      <div class="est-badge">Parfumerie d’Inspiration • Est. 2026</div>
+
+      <!-- Logo SVG vectorial oficial FORASTERO'S | MAISON D'ESSENCES -->
+      <div class="official-logo-lockup">
+        <svg class="official-logo-svg" viewBox="0 0 760 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FORASTERO’S | MAISON D’ESSENCES">
+          <g transform="translate(26, 20)">
+            <path class="logo-fill" fill-rule="evenodd" clip-rule="evenodd" d="M59 0H87V24H59V0ZM66 7V17H80V7H66Z" fill="#F6F3EC" />
+            <rect class="logo-fill" x="48" y="30" width="50" height="11" fill="#F6F3EC" />
+            <path class="logo-fill" fill-rule="evenodd" clip-rule="evenodd" d="M12 48H134V170H12V48ZM73 169C106.137 169 133 142.137 133 109C133 75.8629 106.137 49 73 49C39.8629 49 13 75.8629 13 109C13 142.137 39.8629 169 73 169Z" fill="#F6F3EC" />
+          </g>
+          <text class="logo-fill" x="208" y="122" fill="#F6F3EC" font-family="'Cinzel', 'Palatino Linotype', Georgia, serif" font-size="56" font-weight="500" letter-spacing="8.5">FORASTERO’S</text>
+          <line class="logo-stroke" x1="212" y1="158" x2="274" y2="158" stroke="#F6F3EC" stroke-width="2" />
+          <text class="logo-fill" x="462" y="165" text-anchor="middle" fill="#F6F3EC" font-family="'Cinzel', 'Montserrat', sans-serif" font-size="22.5" font-weight="400" letter-spacing="6.2">MAISON D’ESSENCES</text>
+          <line class="logo-stroke" x1="650" y1="158" x2="712" y2="158" stroke="#F6F3EC" stroke-width="2" />
+        </svg>
+      </div>
+
+      <div class="brand-handle">@FORASTEROSSV</div>
+
+      <a href="https://wa.me/50370113419" target="_blank" rel="noopener noreferrer" class="whatsapp-header-link">
+        <span>WhatsApp: (503) 7011-3419</span>
+      </a>
+
+      <div class="editorial-disclaimer">
+        *Perfumes contratipos de inspiración, entregados en envase genérico.
+        <span class="shipping">ENVÍOS A TODO EL SALVADOR</span>
+      </div>
+    </header>
+
+    <section class="controls-bar" aria-label="Controles del catálogo">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="searchInput" placeholder="Buscar por fragancia, casa, nota u ocasión/clima..." />
+      </div>
+
+      <div class="filter-group" role="group" aria-label="Filtrar por categoría">
+        <button type="button" class="filter-btn active" data-category="Todos">Todos</button>
+        <button type="button" class="filter-btn" data-category="Caballero">Caballero</button>
+        <button type="button" class="filter-btn" data-category="Dama">Dama</button>
+        <button type="button" class="filter-btn" data-category="Unisex">Unisex</button>
+      </div>
+
+      <div class="action-group">
+        <button type="button" class="btn-luxury" id="exportPdfBtn">Exportar PDF</button>
+      </div>
+    </section>
+
+    <div class="catalog-meta">
+      <div>Lookbook Olfativo • Mostrando <strong id="countDisplay">39</strong> creaciones</div>
+      <div id="activeFilterLabel">Colección Completa</div>
+    </div>
+
+    <main class="lookbook-grid" id="catalogGrid"></main>
+
+    <footer>
+      <div class="footer-brand">FORASTERO’S | MAISON D’ESSENCES</div>
+      <p>*Perfumes contratipos de inspiración, entregados en envase genérico.</p>
+      <p>ENVÍOS A TODO EL SALVADOR • @FORASTEROSSV</p>
+      <a href="https://wa.me/50370113419" target="_blank" rel="noopener noreferrer" class="footer-whatsapp">
+        WhatsApp: (503) 7011-3419
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var FRAGRANCES = [
+        // CABALLERO (22)
+        {
+          cat: 'Caballero',
+          name: 'Valentino Uomo Born in Roma',
+          house: 'Valentino',
+          top: 'Notas minerales, hojas de violeta, sal',
+          heart: 'Jengibre, salvia',
+          base: 'Notas amaderadas, vetiver',
+          occasion: 'Tarde y noche; clima templado a fresco; citas y salidas urbanas.',
+          note: ''
+        },
+        {
+          cat: 'Caballero',
+          name: 'Creed Aventus',
+          house: 'Creed',
+          top: 'Piña, bergamota, grosellas negras, manzana',
+          heart: 'Abedul, pachulí, jazmín de Marruecos, rosa',
+          base: 'Almizcle, musgo de roble, ámbar gris, vainilla',
+          occasion: 'Día y noche; clima templado a cálido; uso versátil, oficina y eventos especiales.',
+          note: ''
+        },
+        {
+          cat: 'Caballero',
+          name: 'Creed Aventus Absolu',
+          house: 'Creed',
+          top: 'Toronja (pomelo), bergamota, grosellas negras',
+          heart: 'Jengibre, canela, cidra, cardamomo',
+          base: 'Pimienta rosa, pachulí, vetiver',
+          occasion: 'Tarde y noche; clima templado a fresco; ocasiones elegantes o salidas nocturnas.',
+          note: ''
+        },
+        {
+          cat: 'Caballero',
+          name: 'Creed Silver Mountain Water',
+          house: 'Creed',
+          top: 'Bergamota, mandarina',
+          heart: 'Té verde, grosellas negras',
+          base: 'Almizcle, petit grain, sándalo, gálbano',
+          occasion: 'Día; clima cálido, soleado o templado; uso diario, aire libre y oficina.',
+          note: ''
+        },
+        {
+          cat: 'Caballero',
+          name: 'Light Blue Pour Homme',
+          house: 'Dolce & Gabbana',
+          top: 'Toronja (pomelo), bergamota, mandarina siciliana, enebro de Virginia',
+          heart: 'Pimienta, romero, palo de rosa de Brasil',
+          base: 'Incienso, almizcle, musgo de roble',
+          occasion: 'Día; calor intenso, playa y clima tropical; uso casual y diario.',
+          note: ''
+        },
+        {
+          cat: 'Caballero',
+          name: 'Bleu de Chanel (EDP)',
+          house: 'Chanel',
+          top: 'Toronja (pomelo), limón (lima ácida), menta, pimienta rosa, bergamota, aldehídos, cilantro',
+          heart: 'Jengibre, nuez moscada, jazmín, melón',
+          base: 'Incienso, ámbar, cedro, sándalo, pachulí, ládano, Amberwood',
+          occasion: 'Día y noche; todo clima (templado, cálido o fresco); muy versátil, oficina y citas.',
+          note: ''
+        },
+        {
+          cat: 'Caballero',
+          name: 'Bleu de Chanel L’Exclusif',
+          house: 'Chanel',
+          top: 'Acordes cítricos intensos, toronja (pomelo), bergamota',
+          heart: 'Notas aromáticas amaderadas, cedro, lavanda',
+          base: 'Sándalo de Nueva Caledonia, ámbar, ládano, resinas',
+          occasion: 'Noche y tarde; clima templado a fresco; cenas y eventos formales.',
+          note: 'Nota: Desglose oficial completo no publicado al 100 %; pirámide basada en acordes declarados por la casa.'
+        },
+        {
+          cat: 'Caballero',
+          name: 'Azzaro The Most Wanted (EDP Intense)',
+          house: 'Azzaro',
+          top: 'Cardamomo',
+          heart: 'Tófe (caramelo)',
+          base: 'Amberwood',
+          occasion: 'Noche; clima fresco, templado o con aire acondicionado; fiestas y citas.',
+          note: ''
+        },
+        {
+          cat: 'Caballero',
+          name: 'CK One',
+          house: 'Calvin Klein',
+          top: 'Limón (lima ácida), notas verdes, bergamota, piña, mandarina, cardamomo, papaya',
+          heart: 'Lirio de los valles (muguete), jazmín, violeta, nuez moscada, rosa, raíz de lirio, fresia',
+          base: 'Acordes verdes, almizcle, cedro, sándalo, musgo de roble, té verde, ámbar',
+          occasion: 'Día; calor y clima tropical; uso casual y diario.',
+          note: 'Nota: Fragancia clásica unisex incluida también en selección de caballero.'
+        },
+        {
+          cat: 'Caballero',
+          name: 'Eros Flame',
+          house: 'Versace',
+          top: 'Mandarina, pimienta negra, limón (lima ácida), chinotto, romero',
+          heart: 'Pimienta, geranio, rosa',
+          base: 'Vainilla, haba tonka, sándalo, cedro de Texas, pachulí, musgo de roble',
+          occasion: 'Tarde y noche; clima fresco a templado; salidas nocturnas y citas.',
+          note: ''
+        },
+        {
+          cat: 'Caballero',
+          name: 'MYSLF Eau de Parfum',
+          house: 'Yves Saint Laurent',
+          top: 'Bergamota de Calabria, bergamota verde',
+          heart: 'Flor de azahar del naranjo de Túnez',
+          base: 'Ambrofix™, pachulí',
+          occasion: 'Día y noche; clima templado a cálido; oficina, diario y salidas elegantes.',
+          note: ''
+        },
+        {
+          cat: 'Caballero',
+          name: 'Acqua di Giò',
+          house: 'Giorgio Armani',
+          top: 'Lima (limón verde), limón (lima ácida), bergamota, jazmín, naranja, mandarina, neroli',
+          heart: 'Notas marinas, jazmín, calone, durazno (melocotón), fresia, jacinto, romero, ciclamen, violeta, cilantro, nuez moscada, rosa, reseda',
+          base: 'Almizcle blanco, cedro, musgo de roble, pachulí, ámbar',
+          occasion: 'Día; calor, playa y clima tropical; uso diario y relajado.',
+          note: ''
+        },
+        {
+          cat: 'Caballero',
+          name: 'Platinum Égoïste',
+          house: 'Chanel',
+          top: 'Lavanda, romero, neroli, petit grain',
+          heart: 'Geranio, esclarea, gálbano, jazmín',
+          base: 'Musgo de roble, vetiver, cedro, sándalo, ámbar',
+          occasion: 'Día; clima templado a fresco; oficina, reuniones y estilo formal clásico.',
+          note: ''
+        },
+        {
+          cat: 'Caballero',
+          name: 'Insensé Ultramarine',
+          house: 'Givenchy',
+          top: 'Grosellas negras, sandía, gálbano, bergamota',
+          heart: 'Iris, magnolia, menta, salvia, lirio de los valles (muguete), cardamomo, clavel',
+          base: 'Tabaco, vetiver, cedro',
+          occasion: 'Día; clima cálido a templado; uso casual y fresco.',
+          note: ''
+        },
+        {
+          cat: 'Caballero',
+          name: 'Dior Sauvage (EDT)',
+          house: 'Christian Dior',
+          top: 'Bergamota de Calabria, pimienta',
+          heart: 'Pimienta de Sichuan, lavanda, pimienta rosa, vetiver, pachulí, geranio, elemí',
+          base: 'Ambroxan, cedro, ládano',
+          occasion: 'Día y noche; todo clima (calor o fresco moderado); uso todoterreno.',
+          note: ''
+        },
+        {
+          cat: 'Caballero',
+          name: 'Dior Fahrenheit',
+          house: 'Christian Dior',
+          top: 'Flor del moscadero, lavanda, cedro, manzanilla, mandarina, flor del espino, bergamota, limón (lima ácida)',
+          heart: 'Hojas de violeta, nuez moscada, cedro, sándalo, clavel, madreselva, jazmín, lirio de los valles (muguete)',
+          base: 'Cuero, vetiver, almizcle, ámbar, pachulí, haba tonka',
+          occasion: 'Tarde y noche; clima fresco a frío; salidas con carácter.',
+          note: ''
+        },
+        {
+          cat: 'Caballero',
+          name: 'Polo Blue',
+          house: 'Ralph Lauren',
+          top: 'Pepino, melón, mandarina',
+          heart: 'Albahaca, salvia, geranio',
+          base: 'Gamuza, notas amaderadas, almizcle',
+          occasion: 'Día; calor y clima templado; diario, deporte suave o paseo.',
+          note: ''
+        },
+        {
+          cat: 'Caballero',
+          name: '9PM',
+          house: 'Afnan',
+          top: 'Manzana, canela, lavanda silvestre, bergamota',
+          heart: 'Flor de azahar del naranjo, lirio de los valles (muguete)',
+          base: 'Vainilla, haba tonka, ámbar, pachulí',
+          occasion: 'Noche; clima fresco, templado o nocturno; fiestas y citas.',
+          note: ''
+        },
+        {
+          cat: 'Caballero',
+          name: 'Le Beau Paradise Garden',
+          house: 'Jean Paul Gaultier',
+          top: 'Notas verdes, notas acuosas, menta, jengibre',
+          heart: 'Coco, higo, sal',
+          base: 'Haba tonka, sándalo',
+          occasion: 'Día y tarde; calor, playa y clima tropical; vacaciones y salidas relajadas.',
+          note: ''
+        },
+        {
+          cat: 'Caballero',
+          name: 'Acqua di Giò Profumo',
+          house: 'Giorgio Armani',
+          top: 'Notas marinas, bergamota',
+          heart: 'Romero, salvia, geranio',
+          base: 'Incienso, pachulí',
+          occasion: 'Tarde y noche; clima templado a fresco; ocasiones formales o nocturnas.',
+          note: ''
+        },
+        {
+          cat: 'Caballero',
+          name: 'Eternity for Men',
+          house: 'Calvin Klein',
+          top: 'Lavanda, limón (lima ácida), bergamota, mandarina',
+          heart: 'Salvia, bayas de enebro, albahaca, geranio, cilantro, jazmín, flor de azahar del naranjo, azucena, lirio de los valles (muguete)',
+          base: 'Sándalo, vetiver, almizcle, palo de rosa de Brasil, ámbar',
+          occasion: 'Día; clima templado a cálido; oficina y uso cotidiano.',
+          note: ''
+        },
+        {
+          cat: 'Caballero',
+          name: 'Diesel',
+          house: 'Diesel',
+          top: 'Naranja, bergamota, hojas de palma, heliotropo',
+          heart: 'Jazmín, abedul, salvia, cardamomo, cilantro, lirio de los valles, violeta, notas verdes',
+          base: 'Canela, haba tonka, nuez moscada, sándalo, pachulí, almizcle, vainilla, clavo de olor, musgo de roble, anís',
+          occasion: 'Tarde y noche; clima templado a fresco; salidas casuales.',
+          note: 'Nota: "Diesel" abarca varias líneas; pirámide basada en el clásico Diesel Plus Plus Masculine.'
+        },
+
+        // DAMA (12)
+        {
+          cat: 'Dama',
+          name: 'Spell On You',
+          house: 'Louis Vuitton',
+          top: 'Violeta, iris de Florencia, notas verdes',
+          heart: 'Rosa, iris de Florencia, jazmín sambac (sampaguita)',
+          base: 'Durazno (melocotón), acacia, almizcle blanco',
+          occasion: 'Día y noche; clima templado a fresco; citas, eventos y elegancia floral.',
+          note: ''
+        },
+        {
+          cat: 'Dama',
+          name: 'Tease Cocoa Soirée',
+          house: 'Victoria’s Secret',
+          top: 'Bayas silvestres (frutos del bosque)',
+          heart: 'Fresia, pétalos florales',
+          base: 'Cacao oscuro, crema batida (chantilly), moka',
+          occasion: 'Noche; clima fresco o con aire acondicionado; salidas nocturnas dulces.',
+          note: 'Nota: La casa publica acordes principales (bayas silvestres, fresia y moka/cacao) sin pirámide extensa oficial.'
+        },
+        {
+          cat: 'Dama',
+          name: 'Coconut Passion',
+          house: 'Victoria’s Secret',
+          top: 'Coco, lirio de los valles (muguete)',
+          heart: 'Vainilla, manzanilla, aloe vera',
+          base: 'Notas dulces, acorde cremoso de vainilla y coco',
+          occasion: 'Día y tarde; clima cálido o templado; uso diario y casual.',
+          note: 'Nota: Bruma corporal de perfil lineal; notas basadas en acordes declarados por la marca.'
+        },
+        {
+          cat: 'Dama',
+          name: 'Miss Dior Chérie Eau de Parfum',
+          house: 'Christian Dior',
+          top: 'Fresa, piña, cereza, mandarina',
+          heart: 'Palomitas de maíz (rosetas), caramelo, violeta, rosa, jazmín',
+          base: 'Pachulí, almizcle, ámbar',
+          occasion: 'Tarde y noche; clima templado a fresco; citas y salidas juveniles.',
+          note: ''
+        },
+        {
+          cat: 'Dama',
+          name: 'Dior Addict 2',
+          house: 'Christian Dior',
+          top: 'Toronja (pomelo), fresia, naranja, bergamota',
+          heart: 'Granada, flor de loto, sandía, piña, lirio de los valles (muguete)',
+          base: 'Almizcle blanco, cedro, sándalo',
+          occasion: 'Día; clima cálido a templado; uso diario, fresco y luminoso.',
+          note: ''
+        },
+        {
+          cat: 'Dama',
+          name: 'Narciso Rodriguez For Her (EDT)',
+          house: 'Narciso Rodriguez',
+          top: 'Flor del naranjo africano, osmanto (olivo oloroso), bergamota',
+          heart: 'Almizcle, ámbar',
+          base: 'Vetiver, vainilla, cilantro',
+          occasion: 'Día y noche; clima templado a fresco; oficina, citas y elegancia sutil.',
+          note: ''
+        },
+        {
+          cat: 'Dama',
+          name: 'Coco Eau de Parfum',
+          house: 'Chanel',
+          top: 'Rosa de Bulgaria, cilantro, durazno (melocotón), jazmín, mandarina',
+          heart: 'Clavos de olor, rosa, flor de azahar del naranjo, mimosa, trébol blanco',
+          base: 'Ámbar, sándalo, haba tonka, opopónaco, algalia (civeta), vainilla, ládano',
+          occasion: 'Noche y tarde; clima fresco a frío; galas, cenas y ocasiones formales.',
+          note: ''
+        },
+        {
+          cat: 'Dama',
+          name: 'Fearless',
+          house: 'Victoria’s Secret',
+          top: 'Grosellas negras (cassis)',
+          heart: 'Iris púrpura (lirio)',
+          base: 'Raíz de lirio (orris)',
+          occasion: 'Tarde y noche; clima templado a fresco; salidas con estilo sofisticado.',
+          note: ''
+        },
+        {
+          cat: 'Dama',
+          name: 'Born in Paradise',
+          house: 'Escada',
+          top: 'Sandía, guayaba, manzana verde',
+          heart: 'Leche de coco, piña',
+          base: 'Almizcle, sándalo, cedro',
+          occasion: 'Día; calor, playa y clima tropical; vacaciones y días soleados.',
+          note: ''
+        },
+        {
+          cat: 'Dama',
+          name: 'Lapidus Woman',
+          house: 'Ted Lapidus',
+          top: 'Fresia, bergamota',
+          heart: 'Flor de azahar del naranjo, ciclamen (violeta persa), jazmín',
+          base: 'Vainilla, ámbar, pachulí, almizcle',
+          occasion: 'Tarde y noche; clima templado a fresco; uso clásico y envolvente.',
+          note: ''
+        },
+        {
+          cat: 'Dama',
+          name: 'Be Delicious',
+          house: 'DKNY',
+          top: 'Pepino, toronja (pomelo), magnolia',
+          heart: 'Manzana verde, lirio de los valles (muguete), nardos, violeta, rosa',
+          base: 'Notas amaderadas, sándalo, ámbar',
+          occasion: 'Día; calor y clima templado; diario, trabajo o estudios.',
+          note: ''
+        },
+        {
+          cat: 'Dama',
+          name: 'Scandal',
+          house: 'Jean Paul Gaultier',
+          top: 'Naranja sanguina, mandarina',
+          heart: 'Miel, gardenia, flor de azahar del naranjo, jazmín, durazno (melocotón)',
+          base: 'Cera de abeja, caramelo, pachulí, regaliz',
+          occasion: 'Noche; clima templado a fresco; fiestas, cenas y salidas nocturnas.',
+          note: ''
+        },
+
+        // UNISEX (5)
+        {
+          cat: 'Unisex',
+          name: 'Brazilian Crush Cheirosa ’62',
+          house: 'Sol de Janeiro',
+          top: 'Pistacho, almendra',
+          heart: 'Heliotropo, jazmín',
+          base: 'Caramelo, vainilla, sal, sándalo',
+          occasion: 'Día y tarde; clima cálido, tropical o templado; uso diario y casual.',
+          note: ''
+        },
+        {
+          cat: 'Unisex',
+          name: 'Cheirosa ’48',
+          house: 'Sol de Janeiro',
+          top: 'Néctar de guayaba, agua de coco',
+          heart: 'Orquídea iluminada por el sol, limón (lima ácida), iris',
+          base: 'Almizcle rosa, vainilla',
+          occasion: 'Día; calor, playa y clima tropical; salidas soleadas y relajadas.',
+          note: ''
+        },
+        {
+          cat: 'Unisex',
+          name: 'California Dream',
+          house: 'Louis Vuitton',
+          top: 'Mandarina',
+          heart: 'Pera, almizcle ambreta',
+          base: 'Benjuí, almizcle',
+          occasion: 'Día y atardecer; clima cálido a templado; paseos y salidas luminosas.',
+          note: 'Nota: Louis Vuitton presenta acordes en evolución sin división rígida de pirámide.'
+        },
+        {
+          cat: 'Unisex',
+          name: 'CK One',
+          house: 'Calvin Klein',
+          top: 'Limón (lima ácida), notas verdes, bergamota, piña, mandarina, cardamomo, papaya',
+          heart: 'Lirio de los valles (muguete), jazmín, violeta, nuez moscada, rosa, raíz de lirio, fresia',
+          base: 'Acordes verdes, almizcle, cedro, sándalo, musgo de roble, té verde, ámbar',
+          occasion: 'Día; calor y clima tropical; uso diario y refrescante.',
+          note: ''
+        },
+        {
+          cat: 'Unisex',
+          name: 'Diesel',
+          house: 'Diesel',
+          top: 'Bergamota, naranja, notas cítricas y verdes',
+          heart: 'Jazmín, lirio de los valles, cardamomo, notas especiadas suaves',
+          base: 'Sándalo, almizcle, vainilla, haba tonka, ámbar',
+          occasion: 'Día y noche; clima templado; uso versátil.',
+          note: 'Nota: Adaptación unisex basada en las notas compartidas de la línea clásica de Diesel.'
+        }
+      ];
+
+      var selectedCategory = 'Todos';
+      var searchText = '';
+
+      function makeTierBlock(cssModifier, titleLabel, textValue, useSansBody) {
+        var block = document.createElement('div');
+        block.className = 'note-tier ' + cssModifier;
+
+        var labelEl = document.createElement('span');
+        labelEl.className = 'tier-label';
+        labelEl.textContent = titleLabel;
+
+        var valueEl = document.createElement('div');
+        valueEl.className = 'tier-notes';
+        if (useSansBody) {
+          valueEl.style.fontFamily = "var(--font-sans)";
+          valueEl.style.fontSize = "0.78rem";
+        }
+        valueEl.textContent = textValue;
+
+        block.appendChild(labelEl);
+        block.appendChild(valueEl);
+        return block;
+      }
+
+      function buildCard(item, idx) {
+        var card = document.createElement('article');
+        card.className = 'fragrance-card';
+
+        var wrapper = document.createElement('div');
+
+        var headerRow = document.createElement('div');
+        headerRow.className = 'card-top';
+
+        var numEl = document.createElement('span');
+        numEl.className = 'lookbook-number';
+        var numStr = String(idx + 1);
+        numEl.textContent = 'N° ' + (numStr.length < 2 ? '0' + numStr : numStr);
+
+        var catEl = document.createElement('span');
+        var categoryName = item.cat || 'Unisex';
+        catEl.className = 'category-tag ' + categoryName.toLowerCase();
+        catEl.textContent = categoryName;
+
+        headerRow.appendChild(numEl);
+        headerRow.appendChild(catEl);
+
+        var houseEl = document.createElement('div');
+        houseEl.className = 'house-name';
+        houseEl.textContent = item.house || '';
+
+        var nameEl = document.createElement('h2');
+        nameEl.className = 'fragrance-title';
+        nameEl.textContent = item.name || '';
+
+        var badgeEl = document.createElement('div');
+        badgeEl.className = 'contratipo-label';
+        badgeEl.textContent = 'Contratipo • Envase Genérico';
+
+        var pyramidEl = document.createElement('div');
+        pyramidEl.className = 'pyramid';
+        pyramidEl.appendChild(makeTierBlock('salida', 'Notas de salida', item.top || '', false));
+        pyramidEl.appendChild(makeTierBlock('corazon', 'Notas de corazón', item.heart || '', false));
+        pyramidEl.appendChild(makeTierBlock('fondo', 'Notas de fondo', item.base || '', false));
+        if (item.occasion) {
+          pyramidEl.appendChild(makeTierBlock('ocasion', 'Ocasión y clima recomendado', item.occasion, true));
+        }
+
+        wrapper.appendChild(headerRow);
+        wrapper.appendChild(houseEl);
+        wrapper.appendChild(nameEl);
+        wrapper.appendChild(badgeEl);
+        wrapper.appendChild(pyramidEl);
+
+        if (item.note) {
+          var noteEl = document.createElement('div');
+          noteEl.className = 'certainty-note';
+          noteEl.textContent = item.note;
+          wrapper.appendChild(noteEl);
+        }
+
+        card.appendChild(wrapper);
+        return card;
+      }
+
+      function filterFragrances() {
+        var cleanQuery = searchText.replace(/^\s+|\s+$/g, '').toLowerCase();
+        var matches = [];
+
+        for (var i = 0; i < FRAGRANCES.length; i++) {
+          var f = FRAGRANCES[i];
+          var categoryMatches = (selectedCategory === 'Todos') || (f.cat === selectedCategory);
+          if (!categoryMatches) {
+            continue;
+          }
+
+          if (!cleanQuery) {
+            matches.push(f);
+            continue;
+          }
+
+          var searchBlob = [
+            f.name || '',
+            f.house || '',
+            f.cat || '',
+            f.top || '',
+            f.heart || '',
+            f.base || '',
+            f.occasion || '',
+            f.note || ''
+          ].join(' ').toLowerCase();
+
+          if (searchBlob.indexOf(cleanQuery) !== -1) {
+            matches.push(f);
+          }
+        }
+
+        return matches;
+      }
+
+      function renderCards() {
+        var gridEl = document.getElementById('catalogGrid');
+        var countEl = document.getElementById('countDisplay');
+        var labelEl = document.getElementById('activeFilterLabel');
+
+        if (!gridEl) {
+          return;
+        }
+
+        var list = filterFragrances();
+
+        while (gridEl.firstChild) {
+          gridEl.removeChild(gridEl.firstChild);
+        }
+
+        if (list.length === 0) {
+          var emptyEl = document.createElement('div');
+          emptyEl.className = 'empty-state';
+          emptyEl.textContent = 'No se encontraron creaciones olfativas que coincidan con tu búsqueda.';
+          gridEl.appendChild(emptyEl);
+        } else {
+          var frag = document.createDocumentFragment();
+          for (var i = 0; i < list.length; i++) {
+            frag.appendChild(buildCard(list[i], i));
+          }
+          gridEl.appendChild(frag);
+        }
+
+        var cards = gridEl.querySelectorAll('.fragrance-card');
+        if (countEl) {
+          countEl.textContent = String(cards.length);
+        }
+
+        if (labelEl) {
+          labelEl.textContent =
+            selectedCategory === 'Todos' ? 'Colección Completa' : 'Selección ' + selectedCategory;
+        }
+      }
+
+      function bindControls() {
+        var inputEl = document.getElementById('searchInput');
+        if (inputEl && !inputEl.getAttribute('data-bound')) {
+          inputEl.setAttribute('data-bound', '1');
+          var handleSearch = function () {
+            searchText = inputEl.value || '';
+            renderCards();
+          };
+          inputEl.addEventListener('input', handleSearch);
+          inputEl.addEventListener('keyup', handleSearch);
+          inputEl.addEventListener('change', handleSearch);
+        }
+
+        var btns = document.querySelectorAll('.filter-btn');
+        for (var i = 0; i < btns.length; i++) {
+          (function (button) {
+            if (button.getAttribute('data-bound')) {
+              return;
+            }
+            button.setAttribute('data-bound', '1');
+            button.addEventListener('click', function () {
+              var allButtons = document.querySelectorAll('.filter-btn');
+              for (var k = 0; k < allButtons.length; k++) {
+                allButtons[k].classList.remove('active');
+              }
+              button.classList.add('active');
+              selectedCategory = button.getAttribute('data-category') || 'Todos';
+              renderCards();
+            });
+          })(btns[i]);
+        }
+
+        var pdfBtn = document.getElementById('exportPdfBtn');
+        if (pdfBtn && !pdfBtn.getAttribute('data-bound')) {
+          pdfBtn.setAttribute('data-bound', '1');
+          pdfBtn.addEventListener('click', function () {
+            window.print();
+          });
+        }
+      }
+
+      function startApp() {
+        bindControls();
+        renderCards();
+      }
+
+      startApp();
+      document.addEventListener('DOMContentLoaded', startApp);
+      window.addEventListener('load', startApp);
+    })();
+  </script>
+</body>
+</html>
